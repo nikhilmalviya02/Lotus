@@ -31,7 +31,7 @@ export default function ContactFooter() {
                   alt="Lotus Enterprises interior craftsmanship showcase"
                   className="w-full h-60 object-cover"
                 />
-                <div className="absolute -bottom-2 -right-2 scale-75 sm:scale-90">
+                <div className="absolute bottom-2 right-2 scale-90 sm:scale-100">
                   <SinceBadge />
                 </div>
               </div>
