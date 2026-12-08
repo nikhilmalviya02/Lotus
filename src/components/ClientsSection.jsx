@@ -98,6 +98,16 @@ export default function ClientsSection() {
                     {String(client.number).padStart(2, '0')}
                   </span>
 
+                  {client.logo && (
+                    <div className="h-10 min-w-[2.5rem] max-w-[6.5rem] shrink-0 rounded-lg bg-white px-1.5 py-1 border border-[#C89B4B]/40 flex items-center justify-center overflow-hidden shadow-sm">
+                      <img
+                        src={client.logo}
+                        alt={`${client.name} logo`}
+                        className="h-full w-auto max-w-full object-contain"
+                      />
+                    </div>
+                  )}
+
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-sm font-semibold text-[#F5F0E6] truncate">
