@@ -29,7 +29,7 @@ function ProjectWorkCard({ work, onOpenGallery }) {
     >
       {images.length > 0 && (
         <div className="bg-[#EBE2D2]">
-          <div className="relative h-64 overflow-hidden">
+          <div className="relative h-56 sm:h-64 overflow-hidden">
             <img
               src={currentImage}
               alt={`${work.title} - Photo ${activeIndex + 1}`}
@@ -37,8 +37,8 @@ function ProjectWorkCard({ work, onOpenGallery }) {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#071324]/75 via-transparent to-transparent opacity-80 pointer-events-none" />
 
-            <div className="absolute top-3 left-3 flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-[#071324]/85 backdrop-blur-sm border border-[#C89B4B]/50 text-[10px] font-bold tracking-widest uppercase text-[#F0D799]">
+            <div className="absolute top-3 left-3 flex items-center gap-1.5 sm:gap-2">
+              <span className="px-2.5 sm:px-3 py-1 rounded-full bg-[#071324]/85 backdrop-blur-sm border border-[#C89B4B]/50 text-[10px] font-bold tracking-widest uppercase text-[#F0D799]">
                 {work.sector}
               </span>
               {hasMultiple && (
@@ -49,7 +49,7 @@ function ProjectWorkCard({ work, onOpenGallery }) {
               )}
             </div>
 
-            <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#071324] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow">
+            <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#071324] flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow">
               <Maximize2 className="w-4 h-4" />
             </div>
 
@@ -59,7 +59,7 @@ function ProjectWorkCard({ work, onOpenGallery }) {
                   type="button"
                   onClick={(e) => handleStep(e, -1)}
                   aria-label="Previous project image"
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#071324]/80 text-[#F5F0E6] border border-[#C89B4B]/40 flex items-center justify-center hover:bg-[#071324] hover:text-[#E2BC6B] transition-colors cursor-pointer"
+                  className="absolute left-2 sm:left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-[#071324]/80 text-[#F5F0E6] border border-[#C89B4B]/40 flex items-center justify-center hover:bg-[#071324] hover:text-[#E2BC6B] transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -67,7 +67,7 @@ function ProjectWorkCard({ work, onOpenGallery }) {
                   type="button"
                   onClick={(e) => handleStep(e, 1)}
                   aria-label="Next project image"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#071324]/80 text-[#F5F0E6] border border-[#C89B4B]/40 flex items-center justify-center hover:bg-[#071324] hover:text-[#E2BC6B] transition-colors cursor-pointer"
+                  className="absolute right-2 sm:right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-[#071324]/80 text-[#F5F0E6] border border-[#C89B4B]/40 flex items-center justify-center hover:bg-[#071324] hover:text-[#E2BC6B] transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -149,6 +149,9 @@ export default function CompletedWorksSection() {
 
   useEffect(() => {
     if (!selectedWork) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setSelectedWork(null);
@@ -159,19 +162,22 @@ export default function CompletedWorksSection() {
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [selectedWork, modalImages.length]);
 
   return (
-    <section id="works" className="py-20 lg:py-28 bg-[#FAF7F2] text-[#071324]">
+    <section id="works" className="py-14 sm:py-20 lg:py-28 bg-[#FAF7F2] text-[#071324]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-9 sm:mb-12">
           <div>
             <span className="text-xs font-bold tracking-[0.28em] uppercase text-[#9A6F26]">
               Portfolio Showcase
             </span>
-            <h2 className="mt-1 font-serif-display text-4xl sm:text-5xl font-bold text-[#071324]">
+            <h2 className="mt-1 font-serif-display text-3xl sm:text-5xl font-bold text-[#071324]">
               COMPLETED <span className="text-[#B48434]">WORKS</span>
             </h2>
             <div className="w-20 h-0.5 bg-[#C89B4B] mt-3" />
@@ -186,7 +192,7 @@ export default function CompletedWorksSection() {
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer ${
+                  className={`px-3.5 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer ${
                     active
                       ? 'bg-[#071324] text-[#E2BC6B] border border-[#C89B4B] shadow-md'
                       : 'bg-white text-[#374151] border border-[#C89B4B]/30 hover:border-[#C89B4B]'
@@ -201,7 +207,7 @@ export default function CompletedWorksSection() {
 
         {/* Portfolio Grid */}
         {filteredWorks.length > 0 ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
             {filteredWorks.map((work) => (
               <ProjectWorkCard key={work.id} work={work} onOpenGallery={openGallery} />
             ))}
@@ -221,16 +227,16 @@ export default function CompletedWorksSection() {
       {/* Lightbox Gallery Modal */}
       {selectedWork && (
         <div
-          className="fixed inset-0 z-50 bg-[#050E1C]/85 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#050E1C]/85 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
           onClick={() => setSelectedWork(null)}
         >
           <div
-            className="bg-white text-[#071324] rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto border border-[#C89B4B]/50 shadow-2xl"
+            className="bg-white text-[#071324] rounded-2xl max-w-4xl w-full max-h-[94vh] sm:max-h-[92vh] overflow-y-auto border border-[#C89B4B]/50 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {modalImages.length > 0 && (
               <div className="bg-[#071324]">
-                <div className="relative h-72 sm:h-[28rem]">
+                <div className="relative h-56 sm:h-[26rem] md:h-[28rem]">
                   <img
                     src={modalImages[modalImageIndex]}
                     alt={`${selectedWork.title} - Photo ${modalImageIndex + 1}`}
@@ -240,7 +246,7 @@ export default function CompletedWorksSection() {
                   <button
                     type="button"
                     onClick={() => setSelectedWork(null)}
-                    className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#071324]/85 text-white border border-[#C89B4B]/50 flex items-center justify-center hover:bg-[#071324] cursor-pointer"
+                    className="absolute top-3 right-3 sm:top-4 sm:right-4 w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-[#071324]/85 text-white border border-[#C89B4B]/50 flex items-center justify-center hover:bg-[#071324] cursor-pointer"
                     aria-label="Close project preview"
                   >
                     <X className="w-5 h-5" />
@@ -248,7 +254,7 @@ export default function CompletedWorksSection() {
 
                   {modalImages.length > 1 && (
                     <>
-                      <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#071324]/85 text-[#F0D799] border border-[#C89B4B]/40 text-xs font-semibold">
+                      <div className="absolute top-3 left-3 sm:top-4 sm:left-4 px-2.5 sm:px-3 py-1 rounded-full bg-[#071324]/85 text-[#F0D799] border border-[#C89B4B]/40 text-[11px] sm:text-xs font-semibold">
                         Photo {modalImageIndex + 1} of {modalImages.length}
                       </div>
                       <button
@@ -257,7 +263,7 @@ export default function CompletedWorksSection() {
                           setModalImageIndex((prev) => (prev - 1 + modalImages.length) % modalImages.length)
                         }
                         aria-label="Previous image"
-                        className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#071324]/85 text-white border border-[#C89B4B]/50 flex items-center justify-center hover:bg-[#071324] hover:text-[#E2BC6B] cursor-pointer"
+                        className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#071324]/85 text-white border border-[#C89B4B]/50 flex items-center justify-center hover:bg-[#071324] hover:text-[#E2BC6B] cursor-pointer"
                       >
                         <ChevronLeft className="w-5 h-5" />
                       </button>
@@ -267,7 +273,7 @@ export default function CompletedWorksSection() {
                           setModalImageIndex((prev) => (prev + 1) % modalImages.length)
                         }
                         aria-label="Next image"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#071324]/85 text-white border border-[#C89B4B]/50 flex items-center justify-center hover:bg-[#071324] hover:text-[#E2BC6B] cursor-pointer"
+                        className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#071324]/85 text-white border border-[#C89B4B]/50 flex items-center justify-center hover:bg-[#071324] hover:text-[#E2BC6B] cursor-pointer"
                       >
                         <ChevronRight className="w-5 h-5" />
                       </button>
@@ -276,7 +282,7 @@ export default function CompletedWorksSection() {
                 </div>
 
                 {modalImages.length > 1 && (
-                  <div className="flex gap-2 p-3 overflow-x-auto bg-[#0B1C36] border-t border-[#C89B4B]/25">
+                  <div className="flex gap-2 p-2.5 sm:p-3 overflow-x-auto bg-[#0B1C36] border-t border-[#C89B4B]/25">
                     {modalImages.map((imgSrc, idx) => {
                       const isActive = idx === modalImageIndex;
                       return (
@@ -285,7 +291,7 @@ export default function CompletedWorksSection() {
                           type="button"
                           onClick={() => setModalImageIndex(idx)}
                           aria-label={`Select photo ${idx + 1}`}
-                          className={`relative w-20 h-14 shrink-0 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                          className={`relative w-16 h-12 sm:w-20 sm:h-14 shrink-0 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
                             isActive
                               ? 'border-[#E2BC6B] scale-105'
                               : 'border-transparent opacity-60 hover:opacity-100'
@@ -304,16 +310,16 @@ export default function CompletedWorksSection() {
               </div>
             )}
 
-            <div className="p-6 sm:p-8">
-              <div className="flex flex-wrap items-center gap-3 text-xs font-bold tracking-wider uppercase text-[#9A6F26]">
+            <div className="p-5 sm:p-8">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-[#9A6F26]">
                 <span>{selectedWork.category}</span>
                 <span>•</span>
                 <span>{selectedWork.location}</span>
               </div>
-              <h3 className="mt-2 font-serif-display text-3xl font-bold text-[#071324]">
+              <h3 className="mt-2 font-serif-display text-2xl sm:text-3xl font-bold text-[#071324]">
                 {selectedWork.title}
               </h3>
-              <p className="mt-3 text-sm sm:text-base text-[#374151] leading-relaxed">
+              <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#374151] leading-relaxed">
                 {selectedWork.description}
               </p>
               <div className="mt-5 pt-4 border-t border-[#EBE2D2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -323,7 +329,7 @@ export default function CompletedWorksSection() {
                 <a
                   href="#contact"
                   onClick={() => setSelectedWork(null)}
-                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#071324] text-[#E2BC6B] text-xs font-bold uppercase tracking-wider hover:bg-[#0B1C36] shrink-0"
+                  className="inline-flex w-full sm:w-auto items-center justify-center px-5 py-3 sm:py-2.5 rounded-full bg-[#071324] text-[#E2BC6B] text-xs font-bold uppercase tracking-wider hover:bg-[#0B1C36] shrink-0"
                 >
                   Request Similar Project
                 </a>

@@ -11,7 +11,7 @@ import ContactFooter from './components/ContactFooter';
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#071324]">
+    <div className="min-h-screen flex flex-col bg-[#071324] overflow-x-clip">
       <Navbar />
       <main className="flex-1">
         <Hero />

@@ -60,22 +60,22 @@ export function BrandLogo({ compact = false, size = 'md', className = '' }) {
 
   const heightClass =
     size === 'lg'
-      ? 'h-14 sm:h-16'
+      ? 'h-12 sm:h-16'
       : compact
         ? 'h-9 sm:h-10'
-        : 'h-11 sm:h-13';
+        : 'h-10 sm:h-12';
 
   return (
     <a
       href="#home"
       aria-label="Lotus Enterprises — Turnkey Solutions Interior Decoration"
-      className={`inline-flex items-center group focus:outline-none ${className}`}
+      className={`inline-flex items-center max-w-full group focus:outline-none ${className}`}
     >
       <svg
         viewBox="0 0 900 267"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={`${heightClass} w-auto transition-all duration-300 group-hover:brightness-110`}
+        className={`${heightClass} w-auto max-w-full transition-all duration-300 group-hover:brightness-110`}
         shapeRendering="geometricPrecision"
         role="img"
         aria-label="Lotus Enterprises logo"
