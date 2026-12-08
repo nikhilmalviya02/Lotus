@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Compass,
   Settings,
@@ -21,7 +21,39 @@ const iconMap = {
   Handshake,
 };
 
+const rotatingSpaces = ['Your Office', 'Your Home', 'Your Space', 'Your Brand'];
+
 export default function Hero() {
+  const [spaceIndex, setSpaceIndex] = useState(0);
+  const [typedText, setTypedText] = useState(rotatingSpaces[0]);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentWord = rotatingSpaces[spaceIndex];
+
+    let timeoutMs = isDeleting ? 55 : 95;
+    if (!isDeleting && typedText === currentWord) {
+      timeoutMs = 2400;
+    } else if (isDeleting && typedText === '') {
+      timeoutMs = 250;
+    }
+
+    const timer = setTimeout(() => {
+      if (!isDeleting && typedText === currentWord) {
+        setIsDeleting(true);
+      } else if (isDeleting && typedText === '') {
+        setIsDeleting(false);
+        setSpaceIndex((prev) => (prev + 1) % rotatingSpaces.length);
+      } else if (isDeleting) {
+        setTypedText(currentWord.slice(0, typedText.length - 1));
+      } else {
+        setTypedText(currentWord.slice(0, typedText.length + 1));
+      }
+    }, timeoutMs);
+
+    return () => clearTimeout(timer);
+  }, [typedText, isDeleting, spaceIndex]);
+
   return (
     <section
       id="home"
@@ -59,10 +91,23 @@ export default function Hero() {
           </div>
 
           {/* Headline */}
-          <h1 className="font-serif-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tight text-[#F5F0E6]">
-            Crafting luxury{' '}
-            <span className="block gold-gradient-text italic font-semibold mt-1">
-              building trust
+          <h1 className="font-sans uppercase tracking-tight text-[#F5F0E6] leading-[1.14]">
+            <span className="flex flex-wrap items-baseline gap-x-3.5 text-3xl sm:text-4xl lg:text-[44px] font-extrabold">
+              <span>ELEVATE</span>
+              <span className="inline-flex items-baseline pb-1 border-b-2 border-[#C89B4B]">
+                <span className="font-serif-display normal-case italic font-semibold text-4xl sm:text-[42px] lg:text-[50px] leading-none gold-gradient-text tracking-normal">
+                  {typedText || '\u200B'}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="ml-1 inline-block w-[2px] h-7 sm:h-9 lg:h-10 bg-[#F5F0E6]/80 align-middle animate-cursor-blink"
+                />
+              </span>
+            </span>
+            <span className="block mt-2 text-2xl sm:text-3xl lg:text-[38px] font-bold tracking-[0.02em] text-[#F5F0E6]">
+              WITH EXCEPTIONAL
+              <span className="block">INTERIOR DESIGN &amp; TURNKEY</span>
+              <span className="block">SOLUTIONS</span>
             </span>
           </h1>
 

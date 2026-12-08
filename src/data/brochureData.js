@@ -5,7 +5,7 @@ export const companyInfo = {
   experienceYears: '40+',
   tagline: 'Turnkey Interiors & Project Solutions',
   secondaryTagline: 'Turnkey Solutions, Interior Excellence.',
-  heroHeadline: 'Crafting luxury, building trust',
+  heroHeadline: 'Elevate Your Office with Exceptional Interior Design & Turnkey Solutions',
   heroPillars: [
     { label: 'Design', icon: 'Compass' },
     { label: 'Execute', icon: 'Settings' },
