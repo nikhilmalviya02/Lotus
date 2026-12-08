@@ -7,6 +7,7 @@ import ServicesSection from './components/ServicesSection';
 import ProcessSection from './components/ProcessSection';
 import CompletedWorksSection from './components/CompletedWorksSection';
 import ClientsSection from './components/ClientsSection';
+import ContactFooter from './components/ContactFooter';
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
         <CompletedWorksSection />
         <ClientsSection />
       </main>
+      <ContactFooter />
     </div>
   );
 }

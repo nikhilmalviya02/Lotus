@@ -9,6 +9,7 @@ const navLinks = [
   { label: 'Process', href: '#process' },
   { label: 'Works', href: '#works' },
   { label: 'Clients', href: '#clients' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export default function Navbar() {
@@ -47,7 +48,7 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center gap-3">
           <a
-            href="tel:+918107010109"
+            href="#contact"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#C89B4B] to-[#E2BC6B] text-[#071324] text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all shadow-md"
           >
             <PhoneCall className="w-3.5 h-3.5" />
@@ -80,7 +81,7 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="tel:+918107010109"
+            href="#contact"
             onClick={() => setMenuOpen(false)}
             className="mt-3 inline-flex w-full items-center justify-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-[#C89B4B] to-[#E2BC6B] text-[#071324] text-xs font-bold uppercase tracking-wider"
           >

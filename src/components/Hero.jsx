@@ -113,7 +113,7 @@ export default function Hero() {
                 Explore Completed Works
               </a>
               <a
-                href="tel:+918107010109"
+                href="#contact"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-[#C89B4B]/45 bg-[#0B1C36]/60 text-[#F5F0E6] text-xs font-semibold uppercase tracking-wider hover:bg-[#112646] transition-all"
               >
                 Request Turnkey Consultation
