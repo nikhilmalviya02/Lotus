@@ -140,7 +140,7 @@ export default function CompletedWorksSection() {
                   <strong className="text-[#071324]">Turnkey Scope:</strong> {selectedWork.scope}
                 </div>
                 <a
-                  href="#contact"
+                  href="tel:+918107010109"
                   onClick={() => setSelectedWork(null)}
                   className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#071324] text-[#E2BC6B] text-xs font-bold uppercase tracking-wider hover:bg-[#0B1C36]"
                 >
