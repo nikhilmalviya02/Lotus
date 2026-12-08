@@ -25,13 +25,13 @@ export default function ContactFooter() {
           <div className="lg:col-span-5 bg-[#071324] p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
             <div>
               <BrandLogo size="lg" />
-              <div className="mt-8 rounded-2xl overflow-hidden border border-[#C89B4B]/35 shadow-xl relative">
+              <div className="mt-8 w-56 sm:w-64 aspect-[3/4] rounded-2xl overflow-hidden border border-[#C89B4B]/40 shadow-xl relative">
                 <img
-                  src="/images/sector-residential.jpg"
-                  alt="Lotus Enterprises interior craftsmanship showcase"
-                  className="w-full h-60 object-cover"
+                  src="/images/owner.jpg"
+                  alt="Lotus Enterprises Owner"
+                  className="w-full h-full object-cover"
                 />
-                <div className="absolute bottom-2 right-2 scale-90 sm:scale-100">
+                <div className="absolute bottom-2 right-2 scale-75 origin-bottom-right">
                   <SinceBadge />
                 </div>
               </div>

@@ -216,14 +216,14 @@ export function BrandLogo({ compact = false, size = 'md', className = '' }) {
 export function SinceBadge({ className = '' }) {
   return (
     <div
-      className={`inline-flex items-center justify-center w-28 h-28 rounded-full border-2 border-[#E2BC6B] bg-[#071324] shadow-xl relative overflow-hidden ${className}`}
+      className={`inline-flex flex-col items-center justify-center w-28 h-28 rounded-full border-2 border-[#E2BC6B] bg-gradient-to-br from-[#112646] via-[#071324] to-[#050E1C] text-center shadow-xl relative ${className}`}
     >
-      <img
-        src="/images/owner.jpg"
-        alt="Lotus Enterprises Owner"
-        className="w-full h-full object-cover object-[50%_22%]"
-      />
-      <div className="absolute inset-1 rounded-full border border-[#C89B4B]/55 pointer-events-none" />
+      <div className="absolute inset-1 rounded-full border border-[#C89B4B]/45 pointer-events-none" />
+      <LotusMotif className="w-7 h-5 text-[#E2BC6B] mb-0.5" strokeWidth={1.6} />
+      <span className="text-[10px] tracking-[0.2em] font-bold text-[#F5F0E6] uppercase">LOTUS</span>
+      <span className="text-[7px] tracking-[0.15em] text-[#E2BC6B] uppercase">ENTERPRISES</span>
+      <div className="w-12 h-px bg-[#C89B4B]/50 my-1" />
+      <span className="text-[9px] tracking-[0.16em] text-[#F0D799] font-semibold">SINCE 1984</span>
     </div>
   );
 }
